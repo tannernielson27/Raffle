@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F62459">
+  <title>Raffle — Admin</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<!-- ── Login Panel ─────────────────────────────────────────────────────────── -->
+<div id="login-panel" class="screen active">
+  <h1 class="app-logo">raffle</h1>
+  <p class="tagline">Host Dashboard</p>
+
+  <div class="card">
+    <form id="login-form">
+      <div class="input-group">
+        <label for="admin-password">Password</label>
+        <input
+          id="admin-password"
+          type="password"
+          placeholder="Enter host password…"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+      <button type="submit" class="btn btn-primary">Sign In</button>
+      <p id="login-error" class="error-msg" style="margin-top:12px"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ── Admin Dashboard ─────────────────────────────────────────────────────── -->
+<div id="admin-wrap" class="admin-wrap">
+
+  <!-- Header -->
+  <header class="admin-header">
+    <span class="logo">raffle admin</span>
+    <div class="stats">
+      <span class="stat-pill">👥 <span id="admin-count">0</span> connected</span>
+      <span class="stat-pill">🎯 <span id="admin-eligible">0</span> eligible</span>
+    </div>
+  </header>
+
+  <!-- Body Grid -->
+  <div class="admin-body">
+
+    <!-- Left: Prizes -->
+    <div class="admin-panel">
+      <div class="panel-title">Prize Queue</div>
+
+      <!-- Add prize -->
+      <form id="add-prize-form" class="add-prize-row">
+        <input
+          id="new-prize-input"
+          type="text"
+          placeholder="Add a prize…"
+          maxlength="100"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn btn-primary btn-sm">Add</button>
+      </form>
+
+      <!-- Prize list -->
+      <div id="prize-list" class="prize-list">
+        <p style="color:var(--text-muted);font-size:0.9rem;text-align:center;padding:16px">
+          No prizes yet. Add one above.
+        </p>
+      </div>
+
+      <p style="font-size:0.78rem;color:var(--text-muted)">
+        Click a prize name to select it, then hit <strong>Start Round</strong>.
+      </p>
+    </div>
+
+    <!-- Right: Guests + Round Control -->
+    <div class="admin-panel">
+      <div class="panel-title">Guests</div>
+
+      <!-- Guest list -->
+      <div id="guest-list" class="guest-list">
+        <p style="color:var(--text-muted);font-size:0.9rem;text-align:center;padding:16px">
+          No guests have joined yet.
+        </p>
+      </div>
+
+      <!-- Current prize / winner displays -->
+      <div class="current-prize-display">
+        <div class="label">Active Prize</div>
+        <div id="admin-current-prize" class="name">—</div>
+      </div>
+
+      <div id="admin-winner-display" class="winner-display">
+        <div class="label">🏆 Winner</div>
+        <div id="admin-winner-name" class="name"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Action Bar -->
+  <div class="admin-actions">
+    <button id="btn-new-round" class="btn btn-secondary">▶ Start Round</button>
+    <button id="btn-draw" class="btn btn-primary" disabled>🎲 Draw Winner</button>
+    <button id="btn-reset" class="btn btn-danger">↺ Reset All</button>
+  </div>
+
+</div>
+
+<!-- ── Reset Confirmation Modal ────────────────────────────────────────────── -->
+<div id="reset-modal" class="modal-overlay">
+  <div class="modal">
+    <h3>Reset Everyone?</h3>
+    <p>This will put all guests back into the pool. Previous winners can win again. Prize used-status will also reset. Are you sure?</p>
+    <div class="modal-actions">
+      <button id="btn-reset-cancel" class="btn btn-secondary">Cancel</button>
+      <button id="btn-reset-confirm" class="btn btn-danger">Yes, Reset All</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ──────────────────────────────────────────────────────────────── -->
+<div id="toast" class="toast"></div>
+
+<!-- ── Scripts ────────────────────────────────────────────────────────────── -->
+<script src="/lib/signalr/dist/browser/signalr.min.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

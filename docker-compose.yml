@@ -1,0 +1,27 @@
+services:
+  raffle:
+    build: .
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Raffle__AdminPassword=${ADMIN_PASSWORD:-raffle2024}
+    networks:
+      - raffle-net
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - raffle
+    networks:
+      - raffle-net
+
+networks:
+  raffle-net:
+    driver: bridge
